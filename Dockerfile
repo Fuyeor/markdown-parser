@@ -4,10 +4,10 @@
 # ==========================================
 # build @ffm/playground
 # ==========================================
-FROM node:24-slim AS builder
+FROM node:26-slim AS builder
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN npm install -g pnpm@10.32.1
 
 WORKDIR /app
 
@@ -40,25 +40,7 @@ RUN pnpm --filter @ffm/playground build
 # ==========================================
 # release
 # ==========================================
-FROM nginx:alpine AS runner
-
-# remove default pages
-RUN rm -rf /usr/share/nginx/html/*
+FROM ghcr.io/fuyeor/nginx:alpine AS runner
 
 # copy build artifacts
-COPY --from=builder /app/playground/dist /usr/share/nginx/html
-
-# Nginx config
-RUN echo 'server { \
-    listen 80; \
-    server_name localhost; \
-    root /usr/share/nginx/html; \
-    include mime.types; \
-    types { text/ffm ffm; } \
-    index index.html; \
-    location ^~ /static/ { try_files $uri =404; } \
-    location / { try_files $uri $uri/ /index.html; } \
-}' > /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+COPY --from=builder /app/playground/dist /usr/share/nginx/dist

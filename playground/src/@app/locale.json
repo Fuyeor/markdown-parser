@@ -1271,6 +1271,18 @@
     "ru": "Экспортировать локальные документы в сжатый JSON-архив",
     "zh-hans": "将本地文档导出为 JSON 压缩包"
   },
+  "option.document.export.tip": {
+    "ar": "لن يتم تصدير بيانات سلة المحذوفات. إذا كنت بحاجة إليها، يرجى استعادتها أولاً ثم تصديرها",
+    "de": "Daten aus dem Papierkorb werden nicht exportiert. Wenn Sie diese benötigen, stellen Sie sie bitte zuerst wieder her und exportieren Sie sie dann",
+    "en": "Recycle bin data will not be exported. If needed, please restore it before exporting",
+    "es": "No se exportarán los datos de la papelera de reciclaje. Si los necesita, restárelos antes de exportar",
+    "fr": "Les données de la corbeille ne seront pas exportées. Si vous en avez besoin, veuillez les restaurer avant de les exporter",
+    "ja": "ゴミ箱のデータはエクスポートされません。必要な場合は、先に復元してからエクスポートしてください",
+    "ko": "휴지통 데이터는 내보내지 않습니다. 휴지통 데이터가 필요한 경우 먼저 복원한 후 내보내세요",
+    "pt": "Os dados da lixeira não serão exportados. Se precisar deles, restaure-os antes de exportar",
+    "ru": "Данные из корзины не экспортируются. Если они вам нужны, сначала восстановите их, а затем выполните экспорт",
+    "zh-hans": "不会导出回收站数据。如果需要回收站数据，请先恢复后再导出"
+  },
   "option.document.import": {
     "ar": "استيراد المستندات",
     "de": "Dokumente importieren",
@@ -1293,7 +1305,7 @@
     "ko": "백업에서 Playground로 문서를 가져옵니다",
     "pt": "Importar documentos de um backup para o Playground",
     "ru": "Импортировать документы из резервной копии в Playground",
-    "zh-hans": "从备份导入文档到 Playground"
+    "zh-hans": "从备份导入文档到演练场"
   },
   "option.document.import.done": {
     "ar": "تم استيراد {created}، وتحديث {updated}، وتخطي {skipped}",

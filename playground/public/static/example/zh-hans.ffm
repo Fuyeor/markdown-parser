@@ -1,6 +1,6 @@
 # 欢迎使用演练场
 
-这是一个用于测试和展示 Fuyeor Flavored Markdown 语法的示例文档。你可以在这里随意修改、预览。
+此示例文档用于测试和展示 Fuyeor Flavored Markdown 语法。你可以在这里随意修改、预览。
 
 ## 基础语法
 
@@ -94,11 +94,11 @@ A small syntax can make a large pause.
 
 ```fon
 {
-  identifier = `reference.fuyeor.com`
-  params = {
+  id = `reference.fuyeor.com`
+  query = {
     locale = .en
     module = `ffm`
-    slug = [`tutorials`, `overview`]
+    navigation = [`tutorial`, `overview`]
   }
 }
 ```
@@ -110,7 +110,7 @@ A small syntax can make a large pause.
 ### 有表头表格
 
 | 左对齐 | 居中对齐 | 右对齐 |
-| :--- | --- | ---: |
+| :--- | :---: | ---: |
 | 内容 | 内容 | 内容 |
 | 长内容 | 长内容 | 长内容 |
 
@@ -223,7 +223,7 @@ C D E F | G A B c |
 恭喜你完成了 Markdown 演练场的教程！现在你可以开始创建自己的 Markdown 文档：
 
 - [点击此处新建文档](./?mode=code)
-- 点击左侧边栏（移动端点击左上角菜单）切换文档。
-- 所有的文档保存于本地，只有自己能看到。
+- 点击左侧边栏（移动端点击左上角菜单）切换文档
+- 所有的文档保存于本地，只有自己能看到
 
 祝你写作愉快 💜

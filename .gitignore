@@ -1,6 +1,4 @@
 **/node_modules
 **/dist
-**/out
-**/test.failed.json
 **/target
 playground/public/static/locale/*

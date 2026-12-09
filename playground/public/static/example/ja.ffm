@@ -94,11 +94,11 @@ Python では、`print("Hello, Markdown!")` を使用してテキストを出力
 
 ```fon
 {
-  identifier = `reference.fuyeor.com`
-  params = {
+  id = `reference.fuyeor.com`
+  query = {
     locale = .en
     module = `ffm`
-    slug = [`tutorials`, `overview`]
+    navigation = [`tutorial`, `overview`]
   }
 }
 ```
@@ -117,7 +117,7 @@ Python では、`print("Hello, Markdown!")` を使用してテキストを出力
 ### ヘッダーなしテーブル
 
 | --- | --- |
-| **名前** | 小玥子 |
+| **名前** | 玥子（ゆえこ） |
 | **職業** | デザイナー |
 
 ## 区切り線

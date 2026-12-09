@@ -94,11 +94,11 @@ En Python, utilisez `print("Hello, Markdown!")` pour afficher du texte.
 
 ```fon
 {
-  identifier = `reference.fuyeor.com`
-  params = {
+  id = `reference.fuyeor.com`
+  query = {
     locale = .en
     module = `ffm`
-    slug = [`tutorials`, `overview`]
+    navigation = [`tutorial`, `overview`]
   }
 }
 ```

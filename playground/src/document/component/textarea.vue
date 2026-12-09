@@ -234,7 +234,6 @@ defineExpose({ textarea, replaceSource, stats, scrollToPercentage });
   min-height: 0;
   flex: 1 1 0;
   flex-direction: column;
-  background: var(--surface-top);
 
   textarea:hover,
   textarea:focus {
@@ -343,6 +342,10 @@ defineExpose({ textarea, replaceSource, stats, scrollToPercentage });
 
 :root[data-theme='dark'],
 :root[data-theme='black'] {
+  /* use lighter background color when dark mode */
+  .textarea {
+    background: var(--surface-top);
+  }
   @media (width <= 900px) {
     .textarea {
       --surface-top: #20253a;
@@ -352,10 +355,7 @@ defineExpose({ textarea, replaceSource, stats, scrollToPercentage });
 
 @media (width <= 900px) {
   .textarea {
-    --surface-top: var(--surface);
-
     z-index: 10;
-    background: var(--surface-top);
     padding: 0 !important;
     border-radius: 26px 26px 0 0;
     box-shadow:

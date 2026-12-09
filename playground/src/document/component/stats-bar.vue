@@ -39,7 +39,6 @@ const { formatDate } = useDateFormatter();
   gap: 4px 16px;
   padding: 6px 16px;
   color: var(--text-secondary);
-  background: var(--surface-top);
   font-size: 0.75rem;
   line-height: 1.4;
 

@@ -94,11 +94,11 @@ In Python gibst du mit `print("Hello, Markdown!")` Text aus.
 
 ```fon
 {
-  identifier = `reference.fuyeor.com`
-  params = {
+  id = `reference.fuyeor.com`
+  query = {
     locale = .en
     module = `ffm`
-    slug = [`tutorials`, `overview`]
+    navigation = [`tutorial`, `overview`]
   }
 }
 ```
@@ -110,7 +110,7 @@ Wenn du Codeblöcke verschachteln musst, verwende __in der äußeren Ebene mehr 
 ### Tabelle mit Kopfzeile
 
 | Linksbündig | Zentriert | Rechtsbündig |
-| :--- | --- | ---: |
+| :--- | :---: | ---: |
 | Inhalt | Inhalt | Inhalt |
 | Längerer Inhalt | Längerer Inhalt | Längerer Inhalt |
 

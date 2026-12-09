@@ -61,6 +61,8 @@ import { t } from '@fuyeor/vue-locale';
   border-radius: var(--radius-lg);
 
   img {
+    /* Remove inline baseline gap below image */
+    display: block;
     width: 100%;
   }
 }

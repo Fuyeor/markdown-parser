@@ -222,11 +222,7 @@ const handleDeleteAll = async () => {
 
 <style>
 .foldable-content {
-  padding: 0 10px;
-}
-
-.document-history {
-  margin: 0 10px 10px;
+  padding: 0 20px;
 }
 
 .document-history-title {

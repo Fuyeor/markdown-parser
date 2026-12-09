@@ -4,11 +4,15 @@
 
   <div class="option-layout">
     <form-section :title="t('option.document')">
-      <form-field :description="t('option.document.export.desc')">
+      <form-field
+        :description="t('option.document.export.desc')"
+        :tip="t('option.document.export.tip')"
+      >
         <button type="button" class="option-btn" @click="handleExport">
           {{ t('option.document.export') }}
         </button>
       </form-field>
+
       <form-field :description="t('option.document.import.desc')">
         <button type="button" class="option-btn" @click="openFilePicker">
           {{ t('option.document.import') }}

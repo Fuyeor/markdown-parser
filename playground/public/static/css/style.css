@@ -5,11 +5,16 @@
   --width-right-sidebar: 450px;
   --height-header: 54px;
   --height-sticky-header: 54px;
+
+  --surface: #fbfbf9;
 }
 
-:root {
-  --surface: #fbfbf9;
-  --surface-top: #fff;
+:root[data-theme='dark'],
+:root[data-theme='black'] {
+  ::selection {
+    background-color: var(--color-brand-deeper);
+    color: #fff;
+  }
 }
 
 :root {
@@ -23,6 +28,7 @@
   --code: #d53f8c;
   --code-fence: #d53f8c;
 }
+
 :root[data-theme='dark'],
 :root[data-theme='black'] {
   --punctuation: #718096;

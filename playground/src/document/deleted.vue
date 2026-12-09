@@ -16,7 +16,12 @@
     </p>
 
     <ul v-else class="deleted-list">
-      <li v-for="document in trashed" :key="document.id" class="deleted-item">
+      <li
+        v-for="document in trashed"
+        :key="document.id"
+        @click="previewDocument = document"
+        class="deleted-item"
+      >
         <div class="deleted-info">
           <span class="deleted-title">
             {{ document.title || t('document.untitled') }}
@@ -26,9 +31,18 @@
         <DropdownMenu
           :aria-label="`${t('document.deleted')}: ${document.title}`"
           :items="docMenu(document)"
+          @click.stop
         />
       </li>
     </ul>
+
+    <!-- document preview modal -->
+    <Modal v-model="isPreviewModalOpen" size="medium">
+      <template #header>
+        <h3>{{ previewDocument?.title || t('document.untitled') }}</h3>
+      </template>
+      <MarkdownRenderer v-if="previewDocument" :ast="ast" />
+    </Modal>
 
     <Modal v-model="isPurgeAllModalOpen" size="small">
       <template #header>
@@ -58,7 +72,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import MarkdownRenderer from '@app/markdown/markdown';
+
+import { computed, ref } from 'vue';
 import { t } from '@fuyeor/vue-locale';
 import {
   HeaderBar,
@@ -67,6 +83,7 @@ import {
   DropdownMenu,
   type DropdownItem,
 } from '@fuyeor/interactify';
+import { useMarkdown } from '@app/markdown/useMarkdown';
 import {
   useIndexedDb,
   type HistoryDocument,
@@ -75,7 +92,18 @@ import { formatTime } from '@/document/util/formatTime';
 
 const { trashed, purgeOne, purgeAll, restoreOne } = useIndexedDb();
 
+const previewDocument = ref<HistoryDocument | null>(null);
 const isPurgeAllModalOpen = ref(false);
+
+const isPreviewModalOpen = computed({
+  get: () => previewDocument.value !== null,
+  set: (open) => {
+    if (!open) previewDocument.value = null;
+  },
+});
+
+const previewContent = computed(() => previewDocument.value?.content ?? '');
+const { ast } = useMarkdown(previewContent);
 
 const docMenu = (document: HistoryDocument): DropdownItem[] => [
   {
@@ -113,7 +141,7 @@ const handlePurgeAll = async () => {
 .deleted-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -122,10 +150,15 @@ const handlePurgeAll = async () => {
 .deleted-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 20px;
+  gap: 6px;
+  padding: 16px 20px;
+  cursor: pointer;
   border-radius: var(--radius-lg);
-  background: var(--surface-raised);
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: var(--surface-top);
+  }
 }
 
 .deleted-info {
