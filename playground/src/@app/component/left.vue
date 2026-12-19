@@ -9,29 +9,21 @@
 
       <router-link
         class="nav-item"
-        :to="{
-          name: 'Document',
-          params: { ...route.params, id: undefined },
-          query: { mode: 'rich' },
-        }"
-      >
-        <img :src="getIconUrl('extension')" class="nav-icon" alt="" />
-        <p class="nav-text">{{ t('editor') }}</p>
-      </router-link>
-
-      <router-link
-        class="nav-item"
-        :to="{
-          name: 'Document',
-          params: { ...route.params, id: undefined },
-          query: { mode: 'code' },
-        }"
+        :to="{ name: 'Document', params: { id: undefined } }"
       >
         <img :src="getIconUrl('palette')" class="nav-icon" alt="" />
         <p class="nav-text">{{ t('playground') }}</p>
       </router-link>
 
       <document-history />
+
+      <router-link
+        class="nav-item"
+        :to="{ name: 'Proposal', params: { id: undefined } }"
+      >
+        <img :src="getIconUrl('chart')" class="nav-icon" alt="" />
+        <p class="nav-text">{{ t('proposal') }}</p>
+      </router-link>
     </template>
   </left-sidebar>
 </template>
@@ -41,11 +33,7 @@ import DocumentHistory from '@/document/component/history.vue';
 
 import { t } from '@fuyeor/vue-locale';
 import { getIconUrl } from '@fuyeor/commons';
-import { useRoute, useRouter } from '@fuyeor/vue-router';
 import { LeftSidebar } from '@fuyeor/interactify';
-
-const route = useRoute();
-const router = useRouter();
 </script>
 
 <style>
@@ -56,10 +44,6 @@ const router = useRouter();
 
   .nav img {
     width: 1.75rem;
-  }
-
-  .foldable-header {
-    margin: 10px 0;
   }
 }
 </style>
