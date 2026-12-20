@@ -5,6 +5,7 @@
   "packageManager": "pnpm@10.32.1",
   "scripts": {
     "test": "pnpm -r --parallel test",
+    "proposal": "tsx package/proposal/bin.ts",
     "format": "prettier --write \"**/*.ts\"",
     "locale": "locale-cli",
     "playground": "pnpm -F @ffm/playground dev"
@@ -14,6 +15,7 @@
     "@types/node": "^26.6.4",
     "jsdom": "^29.1.1",
     "prettier": "^3.9.9",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.0.3"
   }

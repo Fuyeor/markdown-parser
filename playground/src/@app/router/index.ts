@@ -25,18 +25,22 @@ const appRoutes: Array<RouteRecord> = [
     props: (route) => ({
       mode: route.query.mode,
     }),
-    meta: {
-      titleKey: 'playground',
-    },
+    meta: { titleKey: 'playground' },
   },
   {
     // flavored.fuyeor.com/document/deleted
     path: 'document/deleted',
     name: 'Document.Deleted',
     component: () => import('@/document/deleted.vue'),
-    meta: {
-      titleKey: 'document.deleted',
-    },
+    meta: { titleKey: 'document.deleted' },
+  },
+  {
+    // flavored.fuyeor.com/proposal
+    path: 'proposal{/:id}?',
+    name: 'Proposal',
+    component: () => import('@/proposal/index.vue'),
+    props: true,
+    meta: { areaKey: 'proposal' },
   },
   {
     // flavored.fuyeor.com/option
